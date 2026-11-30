@@ -108,6 +108,7 @@ ul,ol{list-style:none}
   .btn:hover{opacity:1}
 
   .intro{padding-top:64px;padding-bottom:56px}
+  .intro .big{font-size:40px;line-height:1.04}
   .intro__links{gap:20px;padding-top:24px;font-size:13px}
   .head{font-size:13px;padding-bottom:12px}
 
