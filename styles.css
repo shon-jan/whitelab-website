@@ -172,7 +172,8 @@ ul,ol{list-style:none}
 
 /* Clocks: fixed-width digits, roomy ticker */
 [data-clock],[data-ticker],.ticker{font-variant-numeric:tabular-nums}
-.tk{padding-right:32px}
+.tk{padding-right:0}
+.tk::after{content:"\00B7";padding:0 16px}
 
 /* Smooth accordion */
 .sprint__body{overflow:hidden}
