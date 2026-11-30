@@ -161,9 +161,10 @@ ul,ol{list-style:none}
   .footer__bottom{margin-top:32px;font-size:12px}
 }
 
-/* Scroll magnet + reveal */
-html{scroll-snap-type:y proximity}
-.intro,.index,.wordmark,.grid,.trusted,.how,.mood,.process,.talk,.footer{scroll-snap-align:start}
+/* Reveal on scroll */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.marquee__track,.ticker__track{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-snap-type:none}}
+@media (prefers-reduced-motion:reduce){.marquee__track,.ticker__track{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+/* Sticky header */
+.topbar{position:sticky;top:0;z-index:50;background:#fff}
