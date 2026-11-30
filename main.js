@@ -17,9 +17,9 @@ function tickClocks() {
                   ['New York', 'America/New_York'], ['Lisbon', 'Europe/Lisbon'], ['Sydney', 'Australia/Sydney']];
   const time = tz => fmt(tz, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   const date = fmt('Asia/Jerusalem', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^(\w+) /, '$1, ');
-  const parts = cities.map(([c, tz], i) => `${c}, ${time(tz)}` + (i === 0 ? `  ·  ${date}` : ''));
-  const line = parts.join('  ·  ') + '  ·  ';
-  document.querySelectorAll('[data-ticker]').forEach(el => { el.textContent = line; });
+  const parts = cities.map(([c, tz], i) => `${c}, ${time(tz)}` + (i === 0 ? ` · ${date}` : ''));
+  const html = parts.map(p => `<span class="tk">${p}</span>`).join('');
+  document.querySelectorAll('[data-ticker]').forEach(el => { el.innerHTML = html; });
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 }
 tickClocks();

@@ -168,3 +168,7 @@ ul,ol{list-style:none}
 
 /* Sticky header */
 .topbar{position:sticky;top:0;z-index:50;background:#fff}
+
+/* Clocks: fixed-width digits, roomy ticker */
+[data-clock],[data-ticker],.ticker{font-variant-numeric:tabular-nums}
+.tk{padding-right:48px}
