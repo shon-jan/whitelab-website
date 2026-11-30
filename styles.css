@@ -171,4 +171,4 @@ ul,ol{list-style:none}
 
 /* Clocks: fixed-width digits, roomy ticker */
 [data-clock],[data-ticker],.ticker{font-variant-numeric:tabular-nums}
-.tk{padding-right:48px}
+.tk{padding-right:32px}

@@ -13,8 +13,10 @@ function tickClocks() {
   document.querySelectorAll('[data-date]').forEach(el => {
     el.textContent = fmt(el.dataset.date, { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^(\w+) /, '$1, ');
   });
-  const cities = [['Tel Aviv', 'Asia/Jerusalem'], ['Reykjavík', 'Atlantic/Reykjavik'], ['Tokyo', 'Asia/Tokyo'],
-                  ['New York', 'America/New_York'], ['Lisbon', 'Europe/Lisbon'], ['Sydney', 'Australia/Sydney']];
+  // Map order, heading east from Tel Aviv around the globe
+  const cities = [['Tel Aviv', 'Asia/Jerusalem'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney'],
+                  ['Hawaii', 'Pacific/Honolulu'], ['Los Angeles', 'America/Los_Angeles'], ['New York', 'America/New_York'],
+                  ['London', 'Europe/London']];
   const time = tz => fmt(tz, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   const date = fmt('Asia/Jerusalem', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^(\w+) /, '$1, ');
   const parts = cities.map(([c, tz], i) => `${c}, ${time(tz)}` + (i === 0 ? ` · ${date}` : ''));
