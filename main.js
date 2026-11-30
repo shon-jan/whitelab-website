@@ -68,7 +68,7 @@ sprints.forEach(d => {
 });
 
 // Soft reveal on scroll (staggered)
-const revealSel = ['.intro .big','.intro__links','.index .head','.row','.wordmark img','.grid figure','.trusted',
+const revealSel = ['.intro .big','.intro__links','.wordmark img','.grid figure','.trusted',
   '.how .head','.sprint','.mood','.process__title','.steps li','.talk','.footer__cols > div','.footer__bottom'];
 const items = document.querySelectorAll(revealSel.join(','));
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -79,6 +79,6 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
   items.forEach(el => io.observe(el));
 }
