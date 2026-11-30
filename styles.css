@@ -173,3 +173,9 @@ ul,ol{list-style:none}
 /* Clocks: fixed-width digits, roomy ticker */
 [data-clock],[data-ticker],.ticker{font-variant-numeric:tabular-nums}
 .tk{padding-right:32px}
+
+/* Smooth accordion */
+.sprint__body{overflow:hidden}
+.sprint.is-closing .toggle::before{content:"+"}
+.toggle::before{display:inline-block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sprint[open]:not(.is-closing) .toggle::before{transform:rotate(180deg)}
