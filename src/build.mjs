@@ -45,7 +45,7 @@ const head = (title) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf
 <title>${title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
-<link rel="icon" href="logo.svg"><meta name="description" content="Whitelab partners with startups and companies. Brand identity, websites, pitch decks and digital products, built in fast sprints."><link rel="stylesheet" href="assets/site.css?v=2"><link rel="stylesheet" href="assets/pages.css?v=2"></head><body>`;
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml"><meta name="description" content="Whitelab partners with startups and companies. Brand identity, websites, pitch decks and digital products, built in fast sprints."><link rel="stylesheet" href="assets/site.css?v=2"><link rel="stylesheet" href="assets/pages.css?v=2"></head><body>`;
 
 const topbar = () => `<header class="top"><div class="in">
 <a class="logo" href="index.html" aria-label="Whitelab home">${LOGO}</a>
