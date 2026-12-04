@@ -1,0 +1,112 @@
+/*
+VOICE  quiet, senior studio — white, black, grey; type does the work
+IDEA   a printed studio index: numbered rows, big two-tone statements, thin rules
+PICTURE client work tiles, rotating mood image, giant wordmark
+COLOUR #fff ground, #111 ink, #6b6b6b secondary, #a3a3a3 statement tone, #e6e6e6 rules, live green dot
+TYPE   Inter Medium only — 64 / 48 / 32 / 15–13
+*/
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--soft:#a3a3a3;--line:#e6e6e6;--chip:#f2f2f2;--pad:24px;--live:#22c55e}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{padding-inline:var(--pad)}
+.mute{color:var(--mute)}.soft{color:var(--soft)}
+.h64{font-size:64px;line-height:1.04;letter-spacing:-.025em;font-weight:500}
+.h48{font-size:48px;line-height:1.1;letter-spacing:-.02em}
+.h32{font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.s14{font-size:14px}.s13{font-size:13px}
+.lbl{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px}
+.lbl .mute{color:var(--mute)}
+.ar{transition:transform .25s}.hov:hover .ar{transform:translateX(4px)}
+a.ul:hover,.lnk:hover{opacity:.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:center;padding:18px var(--pad);min-height:77px}
+.top .logo svg{height:23px;width:auto;display:block}
+.top .tag{font-size:14px;color:var(--mute);line-height:1.4}
+.nav{display:flex;justify-content:flex-end;align-items:center;gap:20px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap;transition:opacity .2s}
+.btn:hover{opacity:.8}
+.menu-b{display:none;width:31px;height:31px;position:relative}
+.menu-b i{position:absolute;left:6px;width:19px;height:1.5px;background:var(--ink)}
+.menu-b i:first-child{top:12px}.menu-b i:last-child{top:18px}
+
+/* clock marquee */
+.tick{overflow:hidden;white-space:nowrap;font-size:14px;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.tick .tr{display:inline-flex;animation:tick 40s linear infinite}
+.tick .tr span{padding-right:0}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* footer */
+.foot{padding:48px var(--pad) 24px;border-top:1px solid var(--line);display:grid;gap:48px}
+.foot .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.foot h4{font-weight:500;font-size:13px;color:var(--mute);margin:14px 0 12px}
+.foot li{list-style:none;font-size:14px;line-height:1.6}
+.foot .bot{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+
+/* let's talk */
+.talk{display:flex;justify-content:space-between;gap:24px;padding:200px 0 120px}
+.talk .h64{white-space:nowrap}
+.mail{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.mail a{color:#999}.mail a:hover{color:var(--ink)}
+.copy{background:var(--chip);border-radius:999px;padding:8px 16px;font-size:15px;min-height:37px}
+
+/* menu overlay (mobile) */
+.ov{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.ov.on{transform:none}
+.ov .links{padding:24px 16px 0}
+.ov .links a{display:block;font-size:52px;letter-spacing:-.03em;line-height:1.1;padding:10px 0;border-bottom:1px solid var(--line)}
+.ov .bt{margin-top:auto;padding:0 16px 28px}
+
+/* modal / sheet */
+.md{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(17,17,17,.45);padding:16px}
+.md.on{display:flex}
+.md .box{background:#fff;border-radius:12px;width:min(640px,100%);padding:32px 40px;display:grid;gap:28px;max-height:calc(100dvh - 32px);overflow:auto}
+.md .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.md h3{font-size:40px;font-weight:500;letter-spacing:-.025em;line-height:1.05}
+.md .x{font-size:28px;line-height:1;width:44px;height:44px;margin:-8px -12px 0 0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:6px;vertical-align:1px}
+.grp{display:grid;gap:12px}.grp>span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;min-height:42px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:grid;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.fld span{font-size:13px;color:var(--mute)}
+.fld input,.fld textarea{border:0;outline:0;font:500 16px/1.4 Inter,sans-serif;color:var(--ink);background:none;resize:none}
+.fld input::placeholder,.fld textarea::placeholder{color:#b3b3b3}
+.fld:focus-within{border-color:var(--ink)}
+.send{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.send .btn{padding:14px 22px;font-size:15px}
+.err{color:#c0392b;font-size:13px}
+
+@media (max-width:820px){
+  :root{--pad:16px}
+  .h64{font-size:36px;line-height:1.06}.h48{font-size:30px}.h32{font-size:24px}
+  .top .in{grid-template-columns:auto minmax(0,1fr) auto;gap:16px;padding:16px;min-height:64px}
+  .top .logo svg{height:16px}
+  .top .tag,.nav .lnk{display:none}
+  .tick{font-size:13px}
+  .nav{gap:10px}.btn{font-size:12px;padding:7px 11px}
+  .menu-b{display:block}
+  .foot{padding:24px 16px 16px;gap:32px}
+  .foot .cols{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .talk{flex-direction:column;padding:88px 0 48px;gap:24px}
+  .talk .h64{font-size:30px;white-space:normal}
+  .mail{gap:10px;flex-wrap:nowrap}.mail a{font-size:30px}.copy{font-size:13px;padding:6px 12px;min-height:32px}
+  .md{align-items:flex-end;padding:0}
+  .md .box{border-radius:16px 16px 0 0;padding:24px 16px 20px;gap:22px}
+  .md h3{font-size:30px}
+  .flds{grid-template-columns:1fr}
+  .send .btn{width:100%}
+}
+@media (min-width:821px){.ov{display:none}}
+[hidden]{display:none!important}
+.tick .tr span,.mq .tr span{flex:none}
+.talk{align-items:flex-start}.talk>button{align-self:flex-start;line-height:1.04}
+h1,h2,h3,h4{font-weight:500}
