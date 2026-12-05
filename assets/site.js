@@ -23,6 +23,30 @@
   }
   renderClocks(); const clockTimer = setInterval(renderClocks, 1000);
 
+
+  // ---- fit first-fold statements edge to edge (keeps the Figma line breaks)
+  const fitEls = $$('.intro h1.h64, .ph h1.h64');
+  function fitText() {
+    const off = window.innerWidth <= 820 || (document.querySelector('.abv') && !document.documentElement.classList.contains('fluid'));
+    for (const el of fitEls) {
+      el.style.fontSize = ''; el.style.maxWidth = '';
+      if (off) continue;
+      const W = el.parentElement.clientWidth - parseFloat(getComputedStyle(el.parentElement).paddingLeft) - parseFloat(getComputedStyle(el.parentElement).paddingRight);
+      const lines = () => Math.round(el.getBoundingClientRect().height / (parseFloat(el.style.fontSize) * 1.04));
+      // fill the full width; pick the line count whose fitted size is closest to 75px at 1440
+      el.style.maxWidth = 'none';
+      const want = W * 75 / 1392;
+      const fitFor = L => { let lo = 20, hi = 200; for (let i = 0; i < 16; i++) { const mid = (lo + hi) / 2; el.style.fontSize = mid + 'px'; if (lines() <= L) lo = mid; else hi = mid; } return lo; };
+      let best = want, bd = 1e9;
+      for (let L = 2; L <= 9; L++) { const f = fitFor(L); if (Math.abs(f - want) < bd) { bd = Math.abs(f - want); best = f; } }
+      const lo = best;
+      el.style.fontSize = Math.floor(lo * 10) / 10 + 'px';
+    }
+  }
+  const fitRun = () => requestAnimationFrame(fitText);
+  fitRun(); window.addEventListener('resize', fitRun); document.fonts && document.fonts.ready.then(fitRun);
+  new MutationObserver(fitRun).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
   // ---- menu
   const menu = $('#menu');
   const setMenu = on => { menu.classList.toggle('on', on); menu.setAttribute('aria-hidden', !on); document.body.style.overflow = on ? 'hidden' : ''; };
