@@ -116,3 +116,11 @@
   .cities{grid-template-columns:1fr;gap:16px}.cities .h64{font-size:36px}
   .simg{padding:40px 16px 0}.simg .fr{aspect-ratio:4/5}
 }
+
+/* Fluid statements: type scales with the viewport so lines keep the same breaks, edge to edge */
+@media (min-width:821px){
+  .intro h1.h64,.ph h1.h64,.sprint h2.h64,.cap4 h2.h64,.next h2.h64{font-size:clamp(48px,5.07vw,120px)}
+  .intro h1.h64,.ph h1.h64{max-width:none}
+  .sprint h2.h64,.cap4 h2.h64{max-width:87vw}
+  .next h2.h64{max-width:71vw}
+}
