@@ -124,3 +124,6 @@
   .sprint h2.h64,.cap4 h2.h64{max-width:87vw}
   .next h2.h64{max-width:71vw}
 }
+
+/* sprint names: Semi Bold */
+.acc>button .h64{font-weight:600}
