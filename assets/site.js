@@ -25,7 +25,7 @@
 
 
   // ---- fit first-fold statements edge to edge (keeps the Figma line breaks)
-  const fitEls = $$('.intro h1.h64, .ph h1.h64');
+  const fitEls = []; // first-fold statements now use the same fluid rule as 'Zero to full brand'
   function fitText() {
     const off = window.innerWidth <= 820 || (document.querySelector('.abv') && !document.documentElement.classList.contains('fluid'));
     for (const el of fitEls) {

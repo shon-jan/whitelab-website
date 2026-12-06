@@ -119,8 +119,8 @@
 
 /* Fluid statements: type scales with the viewport so lines keep the same breaks, edge to edge */
 @media (min-width:821px){
-  .sprint h2.h64,.cap4 h2.h64,.next h2.h64{font-size:clamp(48px,5.2vw,124px)}
-  .intro h1.h64,.ph h1.h64{max-width:none;text-wrap:wrap}
+  .intro h1.h64,.ph h1.h64,.sprint h2.h64,.cap4 h2.h64,.next h2.h64{font-size:clamp(48px,5.2vw,124px)}
+  .intro h1.h64,.ph h1.h64{max-width:87vw}
   .sprint h2.h64,.cap4 h2.h64{max-width:87vw}
   .next h2.h64{max-width:71vw}
 }
