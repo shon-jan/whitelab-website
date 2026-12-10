@@ -7,7 +7,7 @@ TYPE   Inter Medium only — 64 / 48 / 32 / 15–13
 */
 :root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--soft:#a3a3a3;--line:#e6e6e6;--chip:#f2f2f2;--pad:24px;--live:#22c55e}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:500 15px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -91,7 +91,7 @@ a.ul:hover,.lnk:hover{opacity:.6}
   .top .in{grid-template-columns:auto minmax(0,1fr) auto;gap:16px;padding:16px;min-height:64px}
   .top .logo svg{height:16px}
   .top .tag,.nav .lnk{display:none}
-  .tick{font-size:15px}
+  .tick{font-size:15px;max-height:22px;line-height:22px}
   .nav{gap:10px}.btn{font-size:12px;padding:7px 11px}
   .menu-b{display:block}
   .foot{padding:24px 16px 16px;gap:32px}
