@@ -110,3 +110,8 @@ a.ul:hover,.lnk:hover{opacity:.6}
 .tick .tr span,.mq .tr span{flex:none}
 .talk{align-items:flex-start}.talk>button{align-self:flex-start;line-height:1.04}
 h1,h2,h3,h4{font-weight:500}
+/* tablet / narrow desktop: drop the tagline so the bar never crowds */
+@media (min-width:821px) and (max-width:1180px){
+  .top .in{grid-template-columns:auto minmax(0,1fr) auto}
+  .top .tag{display:none}
+}

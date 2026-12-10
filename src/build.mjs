@@ -45,7 +45,7 @@ const head = (title) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf
 <title>${title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml"><meta name="description" content="Whitelab partners with startups and companies. Brand identity, websites, pitch decks and digital products, built in fast sprints."><link rel="stylesheet" href="assets/site.css?v=8"><link rel="stylesheet" href="assets/pages.css?v=8"></head><body>`;
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml"><meta name="description" content="Whitelab partners with startups and companies. Brand identity, websites, pitch decks and digital products, built in fast sprints."><link rel="stylesheet" href="assets/site.css?v=9"><link rel="stylesheet" href="assets/pages.css?v=9"></head><body>`;
 
 const topbar = () => `<header class="top"><div class="in">
 <a class="logo" href="index.html" aria-label="Whitelab home">${LOGO}</a>
@@ -90,7 +90,7 @@ const form = () => `<div class="md" id="form" role="dialog" aria-modal="true" ar
 <p class="mute" data-sent-text>We’ll reply within one business day with a sprint plan.</p>
 <div class="send"><button class="btn" type="button" data-close-form>Back to Site</button></div></div></div>`;
 
-const page = (title, body) => head(title) + topbar() + `<main>${body}</main>` + footer() + form() + `<script src="assets/site.js?v=8"></script></body></html>`;
+const page = (title, body) => head(title) + topbar() + `<main>${body}</main>` + footer() + form() + `<script src="assets/site.js?v=9"></script></body></html>`;
 
 // ---------- HOME
 const home = page('Whitelab — Brand sprints for startups', `
@@ -160,7 +160,7 @@ const soon = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta n
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <style>
 html,body{height:100%}
 body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
