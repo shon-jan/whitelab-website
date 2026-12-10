@@ -127,3 +127,11 @@
 
 /* sprint names: Semi Bold */
 .acc>button .h64{font-weight:600}
+
+/* pre-launch (coming soon) */
+.row.soon{cursor:default}.row.soon:hover{background:none}
+.th.blank{background:repeating-linear-gradient(135deg,#f3f3f3 0 6px,#ececec 6px 12px)}
+.soonline{padding-top:48px;max-width:1100px}
+@media (max-width:820px){.soonline{font-size:24px;padding-top:32px}}
+.row .th{display:block}
+.soonline{padding-bottom:64px}

@@ -45,7 +45,7 @@ const head = (title) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf
 <title>${title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml"><meta name="description" content="Whitelab partners with startups and companies. Brand identity, websites, pitch decks and digital products, built in fast sprints."><link rel="stylesheet" href="assets/site.css?v=7"><link rel="stylesheet" href="assets/pages.css?v=7"></head><body>`;
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml"><meta name="description" content="Whitelab partners with startups and companies. Brand identity, websites, pitch decks and digital products, built in fast sprints."><link rel="stylesheet" href="assets/site.css?v=8"><link rel="stylesheet" href="assets/pages.css?v=8"></head><body>`;
 
 const topbar = () => `<header class="top"><div class="in">
 <a class="logo" href="index.html" aria-label="Whitelab home">${LOGO}</a>
@@ -90,7 +90,7 @@ const form = () => `<div class="md" id="form" role="dialog" aria-modal="true" ar
 <p class="mute" data-sent-text>We’ll reply within one business day with a sprint plan.</p>
 <div class="send"><button class="btn" type="button" data-close-form>Back to Site</button></div></div></div>`;
 
-const page = (title, body) => head(title) + topbar() + `<main>${body}</main>` + footer() + form() + `<script src="assets/site.js?v=7"></script></body></html>`;
+const page = (title, body) => head(title) + topbar() + `<main>${body}</main>` + footer() + form() + `<script src="assets/site.js?v=8"></script></body></html>`;
 
 // ---------- HOME
 const home = page('Whitelab — Brand sprints for startups', `
@@ -152,6 +152,35 @@ const studio = page('Studio — Whitelab', `
 <section class="sec"><div class="lbl" style="border:0;margin:0"><span class="mute">Studios</span></div>
 <div class="cities"><div><span class="h64">Tel Aviv</span><span class="h64 t" data-tz="Asia/Jerusalem" data-short></span></div><div><span class="h64">Los Angeles</span><span class="h64 t" data-tz="America/Los_Angeles" data-short></span></div></div></section>
 ${talk()}`);
+
+
+// ---------- COMING SOON (pre-launch homepage: no client images, no placeholder logos)
+const soonRows = [['Brand Identity','2026'],['Website','2026'],['Pitch Deck','2026'],['Digital Product','2026']];
+let soon = page('Whitelab — Brand sprints for startups', `
+<section class="intro"><h1 class="h64">${two('Whitelab partners with startups and companies.', 'Brand identity, websites, pitch decks and digital products, built in fast sprints.')}</h1>
+<div class="ilinks"><a class="hov" href="#sprints">How We Work <span class="ar">→</span></a><button class="hov" data-open-form>Book a Sprint <span class="ar">→</span></button></div></section>
+
+<section class="idx" id="work"><div class="lbl"><span class="mute">Selected Work</span><span class="mute">Coming soon</span></div>
+${soonRows.map((r, i) => `<div class="row soon"><span class="no mute">${pad(i + 1)}</span><span class="th blank"></span><span class="cl mute">In progress</span><span class="de mute">Case study coming soon</span><span class="ds mute">${r[0]}</span><span class="in2 mute">${r[1]}</span><span class="ar"></span></div>`).join('')}
+<p class="soonline h48">First case studies land early 2027. <span class="soft">Until then, the sprint is the best way to see how we work.</span></p>
+</section>
+
+<div class="wm" aria-hidden="true">${LOGO}</div>
+
+<section class="spr" id="sprints"><div class="lbl"><span class="mute">How We Work</span><button class="hov" data-open-form>Book a Sprint <span class="ar">→</span></button></div>
+${sprints.map((s, i) => `<div class="acc${i === 0 ? ' on' : ''}"><button aria-expanded="${i === 0}"><span class="h64">${s.name}</span><span class="pm">${i === 0 ? '−' : '+'}</span></button>
+<div class="bd"><div><div class="in"><div class="dl"><span>Deliverables</span><ul>${s.dl.map(d => `<li>${d}</li>`).join('')}</ul></div>
+<div class="info"><p class="h32">${s.info}</p><button class="hov" data-open-form data-sprint="${s.name.split(' ')[0]}" style="text-align:left">Start a ${s.name} <span class="ar">→</span></button></div></div></div></div></div>`).join('')}
+</section>
+
+<section class="sprint"><h2 class="h64">${two('Zero to full brand in two weeks.', 'From kickoff to a brand you can launch with. Focused sprints, not endless retainers.')}</h2>
+<div class="proc">${[['Day 1', 'Kickoff', 'A focused workshop to align on audience, ambition and what success looks like.'], ['Days 2–5', 'Direction', 'We explore bold directions and land on one together. No endless rounds.'], ['Week 2', 'Craft', 'We build out the full system: identity, assets, pages and guidelines.'], ['Handoff', 'Launch', 'Every file, a brand book, and a team that stays one message away.']].map((p, i) => `<div><div class="top2"><span>${p[0]}</span><span>${pad(i + 1)}</span></div><h3 class="h32">${p[1]}</h3><p>${p[2]}</p></div>`).join('')}</div>
+</section>
+${talk()}`);
+// no Studio page / project pages while in pre-launch: keep links inside this page
+soon = soon.replaceAll('href="index.html#work"', 'href="#work"').replaceAll('href="index.html#sprints"', 'href="#sprints"').replaceAll('href="index.html"', 'href="#"')
+  .replace(/<a class="lnk" href="studio.html">Studio<\/a>/g, '').replace(/<a href="studio.html">Studio<\/a>/g, '').replace(/<li><a class="ul" href="studio.html">Studio<\/a><\/li>/g, '');
+fs.writeFileSync(OUT + 'coming-soon.html', soon);
 
 fs.writeFileSync(OUT + 'index.html', home);
 fs.writeFileSync(OUT + 'studio.html', studio);
