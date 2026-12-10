@@ -168,14 +168,14 @@ body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
 .inert{color:var(--ink);cursor:default;user-select:none}
 .nav .inert{opacity:1}
 .nav .btn.inert{pointer-events:none;color:#fff}
-.lake{position:relative;flex:1;min-height:0}
-.soonlbl{position:absolute;left:var(--pad);bottom:12px;font-size:14px;color:var(--mute)}
-.swan{position:absolute;left:0;top:0;font-size:56px;line-height:1;will-change:transform;z-index:1;pointer-events:none}
+.lake{position:relative;flex:1;min-height:0;overflow:hidden}
+.big{padding:16px var(--pad) 0;position:relative;z-index:2}.big h1{display:inline-block;font-size:15vw;line-height:1;letter-spacing:-.04em;color:#cfcfcf;white-space:nowrap;font-weight:500}
+.swan{position:absolute;left:0;top:0;font-size:120px;line-height:1;will-change:transform;z-index:1;pointer-events:none}
 .swan i{display:block;font-style:normal;transform-origin:50% 80%}
-.rip{position:absolute;left:0;top:0;width:90px;height:22px;margin:-11px 0 0 -45px;border:1px solid rgba(17,17,17,.14);border-radius:50%;pointer-events:none;animation:rip 3.2s ease-out forwards}
+.rip{position:absolute;left:0;top:0;width:150px;height:34px;margin:-17px 0 0 -75px;border:1px solid rgba(17,17,17,.14);border-radius:50%;pointer-events:none;animation:rip 3.2s ease-out forwards}
 @keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
 .wm{padding:0 var(--pad) var(--pad)}.wm svg{width:100%;height:auto;display:block}
-@media (max-width:820px){.swan{font-size:40px}.rip{width:64px;height:16px;margin:-8px 0 0 -32px}}
+@media (max-width:820px){.swan{font-size:96px}.big{padding-top:12px}}
 </style></head><body>
 <header class="top"><div class="in">
 <span class="logo inert" aria-label="Whitelab">${LOGO}</span>
@@ -183,7 +183,8 @@ body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
 ${clockMarkup}
 <nav class="nav" aria-hidden="true"><span class="lnk inert">Work</span><span class="lnk inert">Sprints</span><span class="lnk inert">Studio</span><span class="btn inert">Coming soon</span><span class="menu-b inert"><i></i><i></i></span></nav>
 </div></header>
-<main class="lake" id="lake" aria-label="Coming soon"><div class="swan" id="swan" role="img" aria-label="A swan gliding"><i>🦢</i></div><p class="soonlbl">Coming soon</p></main>
+<section class="big"><h1 id="cs">Coming Soon</h1></section>
+<main class="lake" id="lake"><div class="swan" id="swan" role="img" aria-label="A swan gliding"><i>🦢</i></div></main>
 <div class="wm" aria-hidden="true">${LOGO}</div>
 <script>
 {
@@ -195,11 +196,14 @@ ${clockMarkup}
     for(const el of document.querySelectorAll('[data-clock]')){if(!el.children.length)el.innerHTML='<span></span><span></span>';for(const s of el.children)s.textContent=' '+t;}};
   tick();const clockTimer=setInterval(tick,1000);
 
+  // fit the headline edge to edge
+  const cs=document.getElementById('cs');const fit=()=>{cs.style.fontSize='100px';const w=cs.parentElement.clientWidth-parseFloat(getComputedStyle(cs.parentElement).paddingLeft)*2;cs.style.fontSize=(100*w/cs.scrollWidth)+'px'};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+
   // the swan: a slow wander made of layered sines, bobbing, facing where it swims, leaving soft ripples
   const lake=document.getElementById('lake'),swan=document.getElementById('swan'),glyph=swan.firstElementChild;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W=0,H=0;const size=()=>{W=lake.clientWidth;H=lake.clientHeight};size();addEventListener('resize',size);
-  const pos=t=>{const m=Math.min(W,H)*.08+30;
+  const pos=t=>{const g=swan.offsetWidth,m=g*.6+10;
     const x=.5+.32*Math.sin(t*.071+1.3)+.12*Math.sin(t*.173+.4);
     const y=.5+.28*Math.sin(t*.053+.2)+.1*Math.sin(t*.131+2.1);
     return [m+(W-2*m)*Math.min(1,Math.max(0,x)),m+(H-2*m)*Math.min(1,Math.max(0,y))];};
@@ -207,10 +211,10 @@ ${clockMarkup}
   const frame=ms=>{const t=still?40:ms/1000;const [x,y]=pos(t);const [px]=pos(t-.4);
     if(Math.abs(x-px)>.6)face=x<px?1:-1; // emoji faces left by default
     const bob=Math.sin(t*1.6)*2.2,tilt=Math.sin(t*1.1)*3;
-    swan.style.transform='translate('+(x-28)+'px,'+(y-48+bob)+'px)';
+    swan.style.transform='translate('+(x-swan.offsetWidth/2)+'px,'+(y-swan.offsetHeight*.8+bob)+'px)';
     glyph.style.transform='scaleX('+face+') rotate('+tilt+'deg)';
     if(!still&&ms-lastRip>900&&Math.hypot(x-last[0],y-last[1])>2){lastRip=ms;last=[x,y];
-      const r=document.createElement('span');r.className='rip';r.style.left=x+'px';r.style.top=(y+6)+'px';lake.appendChild(r);setTimeout(()=>r.remove(),3300);}
+      const r=document.createElement('span');r.className='rip';r.style.left=x+'px';r.style.top=(y+4)+'px';lake.appendChild(r);setTimeout(()=>r.remove(),3300);}
     if(!still)requestAnimationFrame(frame);};
   requestAnimationFrame(frame);
 }
