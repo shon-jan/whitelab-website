@@ -173,6 +173,8 @@ body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
 .swan{position:absolute;left:0;top:0;font-size:120px;line-height:1;will-change:transform;z-index:1;pointer-events:none}
 .swan i{display:block;font-style:normal;transform-origin:50% 80%}
 .rip{position:absolute;left:0;top:0;width:150px;height:34px;margin:-17px 0 0 -75px;border:1px solid rgba(17,17,17,.14);border-radius:50%;pointer-events:none;animation:rip 3.2s ease-out forwards}
+.rip.tap{border-color:rgba(17,17,17,.25);animation-duration:1.4s}
+body{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
 .wm{padding:0 var(--pad) var(--pad)}.wm svg{width:100%;height:auto;display:block}
 @media (max-width:820px){.swan{font-size:96px}.big{padding-top:12px}}
@@ -181,7 +183,7 @@ body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
 <span class="logo inert" aria-label="Whitelab">${LOGO}</span>
 <p class="tag">Brand sprints for startups<br>and companies that move fast.</p>
 ${clockMarkup}
-<nav class="nav" aria-hidden="true"><span class="lnk inert">Work</span><span class="lnk inert">Sprints</span><span class="lnk inert">Studio</span><span class="btn inert">Coming soon</span><span class="menu-b inert"><i></i><i></i></span></nav>
+<nav class="nav" aria-hidden="true"><span class="lnk inert">Work</span><span class="lnk inert">Sprints</span><span class="lnk inert">Studio</span><span class="menu-b inert"><i></i><i></i></span></nav>
 </div></header>
 <section class="big"><h1 id="cs">Coming Soon</h1></section>
 <main class="lake" id="lake"><div class="swan" id="swan" role="img" aria-label="A swan gliding"><i>🦢</i></div></main>
@@ -199,24 +201,33 @@ ${clockMarkup}
   // fit the headline edge to edge
   const cs=document.getElementById('cs');const fit=()=>{cs.style.fontSize='100px';const w=cs.parentElement.clientWidth-parseFloat(getComputedStyle(cs.parentElement).paddingLeft)*2;cs.style.fontSize=(100*w/cs.scrollWidth)+'px'};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 
-  // the swan: a slow wander made of layered sines, bobbing, facing where it swims, leaving soft ripples
+  // the swan: wanders on its own; tap / click anywhere and it swims there, faster
   const lake=document.getElementById('lake'),swan=document.getElementById('swan'),glyph=swan.firstElementChild;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W=0,H=0;const size=()=>{W=lake.clientWidth;H=lake.clientHeight};size();addEventListener('resize',size);
-  const pos=t=>{const g=swan.offsetWidth,m=g*.6+10;
-    const x=.5+.32*Math.sin(t*.071+1.3)+.12*Math.sin(t*.173+.4);
-    const y=.5+.28*Math.sin(t*.053+.2)+.1*Math.sin(t*.131+2.1);
-    return [m+(W-2*m)*Math.min(1,Math.max(0,x)),m+(H-2*m)*Math.min(1,Math.max(0,y))];};
-  let face=1,lastRip=0,last=[0,0];
-  const frame=ms=>{const t=still?40:ms/1000;const [x,y]=pos(t);const [px]=pos(t-.4);
-    if(Math.abs(x-px)>.6)face=x<px?1:-1; // emoji faces left by default
-    const bob=Math.sin(t*1.6)*2.2,tilt=Math.sin(t*1.1)*3;
-    swan.style.transform='translate('+(x-swan.offsetWidth/2)+'px,'+(y-swan.offsetHeight*.8+bob)+'px)';
+  const wander=t=>{const g=swan.offsetWidth,m=g*.6+10;
+    const x=.5+.32*Math.sin(t*.071+1.3)+.12*Math.sin(t*.173+.4), y=.5+.28*Math.sin(t*.053+.2)+.1*Math.sin(t*.131+2.1);
+    return [m+(W-2*m)*Math.min(1,Math.max(0,x)), m+(H-2*m)*Math.min(1,Math.max(0,y))];};
+  let p=[W/2,H/2],v=[0,0],face=1,goal=null,lastRip=0,prev=performance.now();
+  const ripple=(x,y,cls)=>{const r=document.createElement('span');r.className='rip'+(cls?' '+cls:'');r.style.left=x+'px';r.style.top=y+'px';lake.appendChild(r);setTimeout(()=>r.remove(),3300);};
+  const clampXY=(x,y)=>{const g=swan.offsetWidth*.5;return [Math.min(W-g,Math.max(g,x)),Math.min(H-8,Math.max(swan.offsetHeight*.8,y))];};
+  addEventListener('pointerdown',e=>{if(e.target.closest('header'))return;const r=lake.getBoundingClientRect();
+    goal=clampXY(e.clientX-r.left,e.clientY-r.top);ripple(goal[0],goal[1],'tap');});
+  const frame=ms=>{const dt=Math.min(.05,(ms-prev)/1000);prev=ms;const t=ms/1000;
+    const target=goal||wander(t), max=goal?260:70, pull=goal?6:1.4;
+    const dx=target[0]-p[0],dy=target[1]-p[1],d=Math.hypot(dx,dy);
+    if(goal&&d<6)goal=null;
+    const want=Math.min(max,d*pull);const vx=d?dx/d*want:0,vy=d?dy/d*want:0;
+    v[0]+=(vx-v[0])*Math.min(1,dt*3);v[1]+=(vy-v[1])*Math.min(1,dt*3);
+    p[0]+=v[0]*dt;p[1]+=v[1]*dt;p=clampXY(p[0],p[1]);
+    if(Math.abs(v[0])>4)face=v[0]<0?1:-1; // emoji faces left by default
+    const sp=Math.hypot(v[0],v[1]),bob=Math.sin(t*1.6)*2.2,tilt=Math.sin(t*1.1)*3+Math.max(-6,Math.min(6,v[1]*.03));
+    swan.style.transform='translate('+(p[0]-swan.offsetWidth/2)+'px,'+(p[1]-swan.offsetHeight*.8+bob)+'px)';
     glyph.style.transform='scaleX('+face+') rotate('+tilt+'deg)';
-    if(!still&&ms-lastRip>900&&Math.hypot(x-last[0],y-last[1])>2){lastRip=ms;last=[x,y];
-      const r=document.createElement('span');r.className='rip';r.style.left=x+'px';r.style.top=(y+4)+'px';lake.appendChild(r);setTimeout(()=>r.remove(),3300);}
-    if(!still)requestAnimationFrame(frame);};
-  requestAnimationFrame(frame);
+    if(ms-lastRip>(sp>120?350:900)&&sp>3){lastRip=ms;ripple(p[0],p[1]+4);}
+    requestAnimationFrame(frame);};
+  if(still){const q=wander(40);swan.style.transform='translate('+(q[0]-60)+'px,'+(q[1]-96)+'px)';}
+  else requestAnimationFrame(frame);
 }
 </script></body></html>`;
 fs.writeFileSync(OUT + 'coming-soon.html', soon);
