@@ -183,9 +183,8 @@ body{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <span class="logo inert" aria-label="Whitelab">${LOGO}</span>
 <p class="tag">Brand sprints for startups<br>and companies that move fast.</p>
 ${clockMarkup}
-<nav class="nav" aria-hidden="true"><span class="lnk inert">Work</span><span class="lnk inert">Sprints</span><span class="lnk inert">Studio</span><span class="menu-b inert"><i></i><i></i></span></nav>
+<nav class="nav" aria-hidden="true"><span class="lnk inert">Work</span><span class="lnk inert">Sprints</span><span class="lnk inert">Studio</span><span class="btn inert">Coming soon</span><span class="menu-b inert"><i></i><i></i></span></nav>
 </div></header>
-<section class="big"><h1 id="cs">Coming Soon</h1></section>
 <main class="lake" id="lake"><div class="swan" id="swan" role="img" aria-label="A swan gliding"><i>🦢</i></div></main>
 <div class="wm" aria-hidden="true">${LOGO}</div>
 <script>
@@ -197,9 +196,6 @@ ${clockMarkup}
     const t=cities.map(([c,tz],i)=>c+', '+fmt(tz,{second:'2-digit'})+(i===0?'  ·  '+day:'')).join('  ·  ')+'  ·  ';
     for(const el of document.querySelectorAll('[data-clock]')){if(!el.children.length)el.innerHTML='<span></span><span></span>';for(const s of el.children)s.textContent=' '+t;}};
   tick();const clockTimer=setInterval(tick,1000);
-
-  // fit the headline edge to edge
-  const cs=document.getElementById('cs');const fit=()=>{cs.style.fontSize='100px';const w=cs.parentElement.clientWidth-parseFloat(getComputedStyle(cs.parentElement).paddingLeft)*2;cs.style.fontSize=(100*w/cs.scrollWidth)+'px'};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 
   // the swan: wanders on its own; tap / click anywhere and it swims there, faster
   const lake=document.getElementById('lake'),swan=document.getElementById('swan'),glyph=swan.firstElementChild;
