@@ -45,7 +45,7 @@ const head = (title) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf
 <title>${title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml"><meta name="description" content="Whitelab partners with startups and companies. Brand identity, websites, pitch decks and digital products, built in fast sprints."><link rel="stylesheet" href="assets/site.css?v=9"><link rel="stylesheet" href="assets/pages.css?v=9"></head><body>`;
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml"><meta name="description" content="Whitelab partners with startups and companies. Brand identity, websites, pitch decks and digital products, built in fast sprints."><link rel="stylesheet" href="assets/site.css?v=10"><link rel="stylesheet" href="assets/pages.css?v=10"></head><body>`;
 
 const topbar = () => `<header class="top"><div class="in">
 <a class="logo" href="index.html" aria-label="Whitelab home">${LOGO}</a>
@@ -160,7 +160,7 @@ const soon = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta n
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
 html,body{height:100%}
 body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
@@ -183,7 +183,7 @@ body{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <span class="logo inert" aria-label="Whitelab">${LOGO}</span>
 <p class="tag">Brand sprints for startups<br>and companies that move fast.</p>
 ${clockMarkup}
-<nav class="nav" aria-hidden="true"><span class="lnk inert">Work</span><span class="lnk inert">Sprints</span><span class="lnk inert">Studio</span><span class="btn inert">Coming soon</span><span class="menu-b inert"><i></i><i></i></span></nav>
+<nav class="nav" aria-hidden="true"><span class="lnk inert">Work</span><span class="lnk inert">Sprints</span><span class="lnk inert">Studio</span><span class="btn inert">Coming soon</span></nav>
 </div></header>
 <main class="lake" id="lake"><div class="swan" id="swan" role="img" aria-label="A swan gliding"><i>🦢</i></div></main>
 <div class="wm" aria-hidden="true">${LOGO}</div>

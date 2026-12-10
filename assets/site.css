@@ -37,7 +37,7 @@ a.ul:hover,.lnk:hover{opacity:.6}
 .menu-b i:first-child{top:12px}.menu-b i:last-child{top:18px}
 
 /* clock marquee */
-.tick{overflow:hidden;white-space:nowrap;font-size:14px;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.tick{overflow:hidden;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .tick .tr{display:inline-flex;animation:tick 40s linear infinite}
 .tick .tr span{padding-right:0}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -91,7 +91,7 @@ a.ul:hover,.lnk:hover{opacity:.6}
   .top .in{grid-template-columns:auto minmax(0,1fr) auto;gap:16px;padding:16px;min-height:64px}
   .top .logo svg{height:16px}
   .top .tag,.nav .lnk{display:none}
-  .tick{font-size:13px}
+  .tick{font-size:15px}
   .nav{gap:10px}.btn{font-size:12px;padding:7px 11px}
   .menu-b{display:block}
   .foot{padding:24px 16px 16px;gap:32px}
