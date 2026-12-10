@@ -154,32 +154,67 @@ const studio = page('Studio — Whitelab', `
 ${talk()}`);
 
 
-// ---------- COMING SOON (pre-launch homepage: no client images, no placeholder logos)
-const soonRows = [['Brand Identity','2026'],['Website','2026'],['Pitch Deck','2026'],['Digital Product','2026']];
-let soon = page('Whitelab — Brand sprints for startups', `
-<section class="intro"><h1 class="h64">${two('Whitelab partners with startups and companies.', 'Brand identity, websites, pitch decks and digital products, built in fast sprints.')}</h1>
-<div class="ilinks"><a class="hov" href="#sprints">How We Work <span class="ar">→</span></a><button class="hov" data-open-form>Book a Sprint <span class="ar">→</span></button></div></section>
-
-<section class="idx" id="work"><div class="lbl"><span class="mute">Selected Work</span><span class="mute">Coming soon</span></div>
-${soonRows.map((r, i) => `<div class="row soon"><span class="no mute">${pad(i + 1)}</span><span class="th blank"></span><span class="cl mute">In progress</span><span class="de mute">Case study coming soon</span><span class="ds mute">${r[0]}</span><span class="in2 mute">${r[1]}</span><span class="ar"></span></div>`).join('')}
-<p class="soonline h48">First case studies land early 2027. <span class="soft">Until then, the sprint is the best way to see how we work.</span></p>
-</section>
-
+// ---------- COMING SOON (pre-launch: clean page, inert nav, a swan gliding across the white like a lake)
+const soon = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whitelab — Coming soon</title><meta name="description" content="Whitelab — brand sprints for startups and companies that move fast. Coming soon.">
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+.top{position:relative;z-index:2;background:#fff}
+.inert{color:var(--ink);cursor:default;user-select:none}
+.nav .inert{opacity:1}
+.nav .btn.inert{pointer-events:none;color:#fff}
+.lake{position:relative;flex:1;min-height:0}
+.soonlbl{position:absolute;left:var(--pad);bottom:12px;font-size:14px;color:var(--mute)}
+.swan{position:absolute;left:0;top:0;font-size:56px;line-height:1;will-change:transform;z-index:1;pointer-events:none}
+.swan i{display:block;font-style:normal;transform-origin:50% 80%}
+.rip{position:absolute;left:0;top:0;width:90px;height:22px;margin:-11px 0 0 -45px;border:1px solid rgba(17,17,17,.14);border-radius:50%;pointer-events:none;animation:rip 3.2s ease-out forwards}
+@keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.wm{padding:0 var(--pad) var(--pad)}.wm svg{width:100%;height:auto;display:block}
+@media (max-width:820px){.swan{font-size:40px}.rip{width:64px;height:16px;margin:-8px 0 0 -32px}}
+</style></head><body>
+<header class="top"><div class="in">
+<span class="logo inert" aria-label="Whitelab">${LOGO}</span>
+<p class="tag">Brand sprints for startups<br>and companies that move fast.</p>
+${clockMarkup}
+<nav class="nav" aria-hidden="true"><span class="lnk inert">Work</span><span class="lnk inert">Sprints</span><span class="lnk inert">Studio</span><span class="btn inert">Coming soon</span><span class="menu-b inert"><i></i><i></i></span></nav>
+</div></header>
+<main class="lake" id="lake" aria-label="Coming soon"><div class="swan" id="swan" role="img" aria-label="A swan gliding"><i>🦢</i></div><p class="soonlbl">Coming soon</p></main>
 <div class="wm" aria-hidden="true">${LOGO}</div>
+<script>
+{
+  // live clock ticker (same as the site)
+  const fmt=(tz,o)=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz,...o}).format(new Date());
+  const cities=[['Tel Aviv','Asia/Jerusalem'],['Reykjavík','Atlantic/Reykjavik'],['Tokyo','Asia/Tokyo'],['New York','America/New_York'],['Lisbon','Europe/Lisbon'],['Sydney','Australia/Sydney'],['Los Angeles','America/Los_Angeles']];
+  const tick=()=>{const day=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Jerusalem'}).format(new Date());
+    const t=cities.map(([c,tz],i)=>c+', '+fmt(tz,{second:'2-digit'})+(i===0?'  ·  '+day:'')).join('  ·  ')+'  ·  ';
+    for(const el of document.querySelectorAll('[data-clock]')){if(!el.children.length)el.innerHTML='<span></span><span></span>';for(const s of el.children)s.textContent=' '+t;}};
+  tick();const clockTimer=setInterval(tick,1000);
 
-<section class="spr" id="sprints"><div class="lbl"><span class="mute">How We Work</span><button class="hov" data-open-form>Book a Sprint <span class="ar">→</span></button></div>
-${sprints.map((s, i) => `<div class="acc${i === 0 ? ' on' : ''}"><button aria-expanded="${i === 0}"><span class="h64">${s.name}</span><span class="pm">${i === 0 ? '−' : '+'}</span></button>
-<div class="bd"><div><div class="in"><div class="dl"><span>Deliverables</span><ul>${s.dl.map(d => `<li>${d}</li>`).join('')}</ul></div>
-<div class="info"><p class="h32">${s.info}</p><button class="hov" data-open-form data-sprint="${s.name.split(' ')[0]}" style="text-align:left">Start a ${s.name} <span class="ar">→</span></button></div></div></div></div></div>`).join('')}
-</section>
-
-<section class="sprint"><h2 class="h64">${two('Zero to full brand in two weeks.', 'From kickoff to a brand you can launch with. Focused sprints, not endless retainers.')}</h2>
-<div class="proc">${[['Day 1', 'Kickoff', 'A focused workshop to align on audience, ambition and what success looks like.'], ['Days 2–5', 'Direction', 'We explore bold directions and land on one together. No endless rounds.'], ['Week 2', 'Craft', 'We build out the full system: identity, assets, pages and guidelines.'], ['Handoff', 'Launch', 'Every file, a brand book, and a team that stays one message away.']].map((p, i) => `<div><div class="top2"><span>${p[0]}</span><span>${pad(i + 1)}</span></div><h3 class="h32">${p[1]}</h3><p>${p[2]}</p></div>`).join('')}</div>
-</section>
-${talk()}`);
-// no Studio page / project pages while in pre-launch: keep links inside this page
-soon = soon.replaceAll('href="index.html#work"', 'href="#work"').replaceAll('href="index.html#sprints"', 'href="#sprints"').replaceAll('href="index.html"', 'href="#"')
-  .replace(/<a class="lnk" href="studio.html">Studio<\/a>/g, '').replace(/<a href="studio.html">Studio<\/a>/g, '').replace(/<li><a class="ul" href="studio.html">Studio<\/a><\/li>/g, '');
+  // the swan: a slow wander made of layered sines, bobbing, facing where it swims, leaving soft ripples
+  const lake=document.getElementById('lake'),swan=document.getElementById('swan'),glyph=swan.firstElementChild;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0;const size=()=>{W=lake.clientWidth;H=lake.clientHeight};size();addEventListener('resize',size);
+  const pos=t=>{const m=Math.min(W,H)*.08+30;
+    const x=.5+.32*Math.sin(t*.071+1.3)+.12*Math.sin(t*.173+.4);
+    const y=.5+.28*Math.sin(t*.053+.2)+.1*Math.sin(t*.131+2.1);
+    return [m+(W-2*m)*Math.min(1,Math.max(0,x)),m+(H-2*m)*Math.min(1,Math.max(0,y))];};
+  let face=1,lastRip=0,last=[0,0];
+  const frame=ms=>{const t=still?40:ms/1000;const [x,y]=pos(t);const [px]=pos(t-.4);
+    if(Math.abs(x-px)>.6)face=x<px?1:-1; // emoji faces left by default
+    const bob=Math.sin(t*1.6)*2.2,tilt=Math.sin(t*1.1)*3;
+    swan.style.transform='translate('+(x-28)+'px,'+(y-48+bob)+'px)';
+    glyph.style.transform='scaleX('+face+') rotate('+tilt+'deg)';
+    if(!still&&ms-lastRip>900&&Math.hypot(x-last[0],y-last[1])>2){lastRip=ms;last=[x,y];
+      const r=document.createElement('span');r.className='rip';r.style.left=x+'px';r.style.top=(y+6)+'px';lake.appendChild(r);setTimeout(()=>r.remove(),3300);}
+    if(!still)requestAnimationFrame(frame);};
+  requestAnimationFrame(frame);
+}
+</script></body></html>`;
 fs.writeFileSync(OUT + 'coming-soon.html', soon);
 
 fs.writeFileSync(OUT + 'index.html', home);
